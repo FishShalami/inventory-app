@@ -4,13 +4,32 @@ const db = require("../db/queries");
 
 const getIndexPage = async (req, res, next) => {
   try {
-    const items = await db.getAllItems();
-    console.log("Items: ", items);
+    const cats = await db.getAllCat();
 
-    res.render("index", {
-      title: "Home Page",
-      items,
-    });
+    const grouped = [];
+    for (const cat of cats) {
+      const items = await db.getAllItems(cat.cat_name);
+      console.log("cat:", cat.cat_name, "with items: ", items);
+
+      grouped.push({
+        cat_name: cat.cat_name,
+        items,
+      });
+    }
+
+    res.render("index", { title: "Home Page", grouped });
+  } catch (err) {
+    next(err);
+  }
+};
+
+//postDeleteItem
+
+const postDeleteItem = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    await db.deleteItemById(id);
+    res.redirect("/");
   } catch (err) {
     next(err);
   }
@@ -28,4 +47,4 @@ const getIndexPage = async (req, res, next) => {
 
 //deleteCategoryPost
 
-module.exports = { getIndexPage };
+module.exports = { getIndexPage, postDeleteItem };

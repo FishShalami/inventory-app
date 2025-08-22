@@ -2,8 +2,8 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
         <%= title %>
     </title>
@@ -13,14 +13,40 @@
     <h1>
         <%= title %>
     </h1>
+
+    <h2>Categories</h2>
     <ul>
-        <% if (items) {%>
-            <% items.forEach(item=> { %>
+        <% if (grouped && grouped.length) { %>
+            <% grouped.forEach(group=> { %>
                 <li>
-                    <%= item.item_name %>
+                    <strong>
+                        <%= group.cat_name %>
+                    </strong>
+                    <ul>
+                        <% if (group.items && group.items.length) { %>
+                            <% group.items.forEach(item=> { %>
+                                <li>
+                                    <%= item.item_name %> (ID: <%= item.item_id %>)
+                                            <span><a href="">Update</a></span>
+                                            <form action="/items/<%= item.item_id %>/delete" method="POST"
+                                                style="display:inline;">
+                                                <button type="submit"
+                                                    style="border:none; background:none; color:blue; text-decoration:underline; cursor:pointer;">Delete</button>
+                                            </form>
+                                </li>
+                                <% }) %>
+                                    <% } else { %>
+                                        <li><em>No items in this category</em></li>
+                                        <% } %>
+                    </ul>
+                    <br>
+                    <button>Add new item</button>
+                    <button>Delete Category</button>
                 </li>
-                <% }); %>
-                    <% } %>
+                <% }) %>
+                    <% } else { %>
+                        <li><em>No categories found</em></li>
+                        <% } %>
     </ul>
 </body>
 
