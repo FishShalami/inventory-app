@@ -4,12 +4,15 @@ const path = require("path");
 const express = require("express");
 const app = express();
 
-//Routers
+//Define Routers
 const indexRouter = require("./routes/indexRouter");
 
 //express template engine
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
+
+//for express to read forms
+app.use(express.urlencoded({ extended: false }));
 
 app.use("/", indexRouter);
 

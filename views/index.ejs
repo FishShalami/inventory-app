@@ -15,6 +15,9 @@
     </h1>
 
     <h2>Categories</h2>
+    <a href="/items/new"><button>Add new item</button></a>
+    <a href="/categories/new"><button>Add new category</button></a>
+    <a href="/manufacturers/new"><button>Add new manufacturer</button></a>
     <ul>
         <% if (grouped && grouped.length) { %>
             <% grouped.forEach(group=> { %>
@@ -26,8 +29,9 @@
                         <% if (group.items && group.items.length) { %>
                             <% group.items.forEach(item=> { %>
                                 <li>
-                                    <%= item.item_name %> (ID: <%= item.item_id %>)
-                                            <span><a href="">Update</a></span>
+                                    <%= item.item_name %> (On-hand: <%= item.item_count %>)
+
+                                            <a href="/items/<%=item.item_id%>/update">Update</a>
                                             <form action="/items/<%= item.item_id %>/delete" method="POST"
                                                 style="display:inline;">
                                                 <button type="submit"
@@ -40,8 +44,12 @@
                                         <% } %>
                     </ul>
                     <br>
-                    <button>Add new item</button>
-                    <button>Delete Category</button>
+                    <form action="/categories/<%=group.cat_id%>/delete" method="POST" style="display:inline;">
+                        <button type="submit"
+                            style="border:none; background:none; color:blue; text-decoration:underline; cursor:pointer; padding-bottom: 1.5rem;">Delete
+                            Category</button>
+                    </form>
+
                 </li>
                 <% }) %>
                     <% } else { %>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= title %>
+    </title>
+</head>
+
+<body>
+    <form action="/categories" method="post">
+        <div>
+            <label for="cat_name">Category Name</label>
+            <input type="text" name="cat_name" id="cat_name" required>
+        </div>
+
+
+        <div style="margin-top: 12px;">
+            <button type="submit">Save Item</button>
+            <a href="/">Cancel</a>
+        </div>
+    </form>
+
+</body>
+
+</html>
